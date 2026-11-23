@@ -1,4 +1,4 @@
-import { useNavigate, useLocation } from "react-router"
+import { useNavigate } from "react-router"
 import { Navbar } from "../components/NavBar.jsx"
 import { Footer } from "../components/Footer.jsx"
 import "../components/Components.css"
@@ -6,7 +6,6 @@ import "./NotFoundPage.css"
 
 export default function NotFoundPage(){
     const navigate = useNavigate()
-    const location = useLocation()
 
     return(
         <>
@@ -14,7 +13,7 @@ export default function NotFoundPage(){
                 <Navbar/>
                 <main className="NotFound-main">
                     <div className="card NotFound-card">
-                        <p className="NotFound-request"><span className="NotFound-prompt">❯</span> GET {location.pathname}</p>
+                        <p className="NotFound-request"><span className="NotFound-prompt">❯</span> GET {window.location.pathname}</p>
                         <p className="NotFound-status">404 Not Found</p>
                         <h1 className="NotFound-title">Nothing benchmarked here</h1>
                         <p className="NotFound-text">

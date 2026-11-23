@@ -47,7 +47,7 @@
     color: #00ff9d;
 }
 
-.navbar-btn-active{
+.navbar-btn.active{
     color: #00ff9d;
     border-bottom-color: #00ff9d;
 }

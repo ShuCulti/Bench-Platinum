@@ -1,17 +1,9 @@
 import "./NavBar.css"
-import { useNavigate, useLocation } from "react-router"
+import { NavLink, useNavigate } from "react-router"
 import { Zap } from "lucide-react"
-
-const navLinks = [
-    {id: 1, name: "Leaderboard", link: "/leaderboard"},
-    {id: 2, name: "Models", link: "/models"},
-    {id: 3, name: "Hardware", link: "/hardware"},
-    {id: 4, name: "Methodology", link: "/methodology"},
-]
 
 export function Navbar(){
     const navigate = useNavigate()
-    const location = useLocation()
 
     return(
         <>
@@ -24,15 +16,10 @@ export function Navbar(){
                 </div>
 
                 <div className="navbar-links">
-                    {navLinks.map((navLink) => (
-                        <div
-                            key={navLink.id}
-                            className={`navbar-btn ${location.pathname.startsWith(navLink.link) ? "navbar-btn-active" : ""}`}
-                            onClick={() => navigate(navLink.link)}
-                        >
-                            {navLink.name}
-                        </div>
-                    ))}
+                    <NavLink className="navbar-btn" to="/leaderboard">Leaderboard</NavLink>
+                    <NavLink className="navbar-btn" to="/models">Models</NavLink>
+                    <NavLink className="navbar-btn" to="/hardware">Hardware</NavLink>
+                    <NavLink className="navbar-btn" to="/methodology">Methodology</NavLink>
                 </div>
 
                 <div className="navbar-right">

@@ -2,23 +2,8 @@ import "./Footer.css"
 import { useNavigate } from "react-router"
 import { Zap } from "lucide-react"
 
-const footerLinks = [
-    {id: 1, name: "GitHub", link: "https://github.com/ShuCulti/Bench-Platinum", external: true},
-    {id: 2, name: "Methodology", link: "/methodology"},
-    {id: 3, name: "Download CLI", link: "/download"},
-    {id: 4, name: "Data & privacy", link: "/methodology"},
-]
-
 export function Footer(){
     const navigate = useNavigate()
-
-    function handleClick(footerLink){
-        if (footerLink.external){
-            window.open(footerLink.link, "_blank")
-        } else {
-            navigate(footerLink.link)
-        }
-    }
 
     return(
         <>
@@ -31,11 +16,10 @@ export function Footer(){
                     <p className="footer-tagline">Open-source benchmarks for local LLM inference.</p>
                 </div>
                 <div className="footer-links">
-                    {footerLinks.map((footerLink) => (
-                        <span key={footerLink.id} className="footer-link" onClick={() => handleClick(footerLink)}>
-                            {footerLink.name}
-                        </span>
-                    ))}
+                    <a className="footer-link" href="https://github.com/ShuCulti/Bench-Platinum" target="_blank">GitHub</a>
+                    <span className="footer-link" onClick={() => navigate("/methodology")}>Methodology</span>
+                    <span className="footer-link" onClick={() => navigate("/download")}>Download CLI</span>
+                    <span className="footer-link" onClick={() => navigate("/methodology")}>Data & privacy</span>
                 </div>
             </footer>
         </>
