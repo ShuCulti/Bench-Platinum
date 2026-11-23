@@ -58,6 +58,12 @@ public class EngineService {
     }
 
     public void deleteEngine (Long id){
+        Optional<Engine> doesEngineExist = engineRepository.getById(id);
+
+        if (doesEngineExist.isEmpty()){
+            throw new EngineNotFoundException(id);
+        }
+
         engineRepository.delete(id);
     }
 }

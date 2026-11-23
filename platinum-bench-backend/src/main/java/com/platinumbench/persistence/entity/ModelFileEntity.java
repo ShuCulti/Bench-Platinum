@@ -13,8 +13,6 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor 
 
-/* Hello  */
-
 public class ModelFileEntity{
 
     @Id
@@ -22,16 +20,15 @@ public class ModelFileEntity{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "model_id", nullable = false)
     private Long modelId;
 
     @Column(nullable = false)
     private String quant;
 
-    @Column(nullable = false)
+    @Column(name = "size_bytes", nullable = false)
     private Long sizeBytes;
 
     @Column(nullable = false, unique = true, length = 64)
     private String sha256;
-
 }

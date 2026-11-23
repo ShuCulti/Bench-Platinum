@@ -70,9 +70,9 @@ public class EngineController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Engine> update(@Valid @PathVariable Long id, @RequestBody CreateEngineRequestDto engine) {
+    public ResponseEntity<Engine> update(@PathVariable Long id, @Valid @RequestBody CreateEngineRequestDto engine) {
         Engine engineTbu = new Engine(id, engine.name(), engine.version(), engine.buildCommit());
-        Engine updated = engineService.createEngine(engineTbu);
+        Engine updated = engineService.updateEngine(id, engineTbu);
         
         return ResponseEntity.ok(updated);
     }
