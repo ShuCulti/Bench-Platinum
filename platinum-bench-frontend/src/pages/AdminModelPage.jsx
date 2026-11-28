@@ -18,9 +18,11 @@ export default function AdminModelPage(){
 
     useEffect(() => {
         api.get("/models")
-            .then((res) => setModels(res.data))
+            .then((res) => {setModels(res.data), aude
+                console.log(res)})
             .catch((err) => console.error("failed to fetch models", err));
-    },[])
+
+    },[]) 
 
     function handleDelete(id){
             console.log("1: handleDelete starts")

@@ -9,4 +9,4 @@ public record CreateModelFileRequestDto(
     @NotNull @Positive Long modelId,
     @NotBlank String quant,
     @NotNull @Positive Long sizeBytes,
-    @NotBlank @Pattern(regexp = "[a-fA-F0-9]{64}") String sha256) {}
+    @NotBlank @Pattern(regexp = "[a-f0-9]{64}") String sha256) {}
