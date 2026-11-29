@@ -1,0 +1,21 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  tags:
+    - educloud
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  resource_group: production
+  environment:
+    name: production
+    url: http://10.53.14.213:8080
+  variables:
+    COMPOSE_FILE: compose.prod.yml
+    COMPOSE_ENV_FILES: /etc/platinum-bench/.env
+    BACKEND_TAG: $CI_COMMIT_SHA
+  script:
+    - docker compose pull backend
+    - docker compose up -d --no-deps backend
+    - curl -fsS --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8080/actuator/health
