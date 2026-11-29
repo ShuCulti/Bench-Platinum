@@ -16,7 +16,7 @@ jobs:
           POSTGRES_DB: platinum_bench
           POSTGRES_PASSWORD: ci-password
         ports:
-          - 5432:5432
+          - 5433:5432
         options: >-
           --health-cmd pg_isready
           --health-interval 5s
