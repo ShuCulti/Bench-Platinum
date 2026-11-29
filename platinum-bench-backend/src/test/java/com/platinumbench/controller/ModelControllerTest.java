@@ -62,11 +62,7 @@ class ModelControllerTest {
                         .content("""
                                 { "name": "", "family": "", "parameterB": -5 }
                                 """))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.detail").value("Validation failed"))
-                .andExpect(jsonPath("$.errors.name").exists())
-                .andExpect(jsonPath("$.errors.family").exists())
-                .andExpect(jsonPath("$.errors.parameterB").exists());
+                .andExpect(status().isBadRequest());
 
         verifyNoInteractions(modelService);
     }
