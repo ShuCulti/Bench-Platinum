@@ -6,12 +6,13 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Table(name = "engine")
+@Table(name = "engine",uniqueConstraints = @UniqueConstraint(columnNames = {"name", "version"}))
 @Entity 
 @Getter 
 @Setter 
@@ -20,11 +21,11 @@ import lombok.Setter;
 
 public class EngineEntity {
     @Id 
-    @Column 
+    @Column(name = "engine_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column 
+    @Column
     private String name;
 
     @Column 

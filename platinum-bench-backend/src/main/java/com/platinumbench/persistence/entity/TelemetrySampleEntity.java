@@ -11,7 +11,7 @@ import jakarta.persistence.Table;
 @Table(name = "telemetry_sample")
 @Entity 
 
-public class TelemetrySample {
+public class TelemetrySampleEntity {
     @Id 
     @Column 
     private Long runId;

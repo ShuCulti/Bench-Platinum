@@ -18,7 +18,7 @@ export default function AdminModelPage(){
 
     useEffect(() => {
         api.get("/models")
-            .then((res) => {setModels(res.data), aude
+            .then((res) => {setModels(res.data),
                 console.log(res)})
             .catch((err) => console.error("failed to fetch models", err));
 
@@ -43,6 +43,7 @@ export default function AdminModelPage(){
             api.get("/models")
             .then((res) => setModels(res.data))
             .catch((err) => console.error("failed to fetch models", err))
+            setEditingModel(null)
         })
         .catch((err) => console.error("failed to update model", err))
     }
