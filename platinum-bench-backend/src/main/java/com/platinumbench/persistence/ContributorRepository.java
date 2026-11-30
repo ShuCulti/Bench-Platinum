@@ -8,5 +8,5 @@ public interface ContributorRepository{
     List<Contributor> getAll();
     Contributor getContributorById(Long id);
     Contributor create(Contributor contributor);
-    void delete(Long id); //might add/remove ts idrk
+    void delete(Long id);
 }

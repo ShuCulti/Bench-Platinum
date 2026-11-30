@@ -19,3 +19,4 @@ deploy:
     - docker compose pull backend
     - docker compose up -d --no-deps backend
     - curl -fsS --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8080/actuator/health
+    - docker image prune -af --filter "until=168h"

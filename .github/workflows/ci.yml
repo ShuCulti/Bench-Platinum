@@ -90,6 +90,7 @@ jobs:
           tags: |
             ghcr.io/shuculti/platinum-bench-backend:latest
             ghcr.io/shuculti/platinum-bench-backend:${{ github.sha }}
+          # registry/ owner/ image name / tag : rmember format for later
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
