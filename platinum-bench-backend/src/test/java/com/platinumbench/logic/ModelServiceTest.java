@@ -32,7 +32,7 @@ public class ModelServiceTest {
     private ModelService modelService;
 
     @Test
-    public void getAllModels_returnsEveryModelFromRepository(){
+    public void getAllModels_returnsEveryModelFromRepository() throws Exception{
         Model phiModel = new Model(
             5L,
             "Phi-4",
